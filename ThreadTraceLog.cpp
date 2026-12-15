@@ -257,7 +257,7 @@ void ThreadTraceLog::log_scope_enter(
     log_msg.append(gen_tail(file, line));
 
     if (m_debug_print_enabled) {
-        LogPrinter::getInstance().print(log_msg);
+        LogPrinter::getInstance().print(DebugLevel, log_msg);
     }
 }
 
@@ -286,7 +286,7 @@ void ThreadTraceLog::log_scope_exit(
     log_msg.append(ResetColorCode); // reset color
 
     if (m_debug_print_enabled) {
-        LogPrinter::getInstance().print(log_msg);
+        LogPrinter::getInstance().print(DebugLevel, log_msg);
     }
 }
 
@@ -306,7 +306,7 @@ void ThreadTraceLog::log(const std::string &file,
         return;
     }
     
-    LogPrinter::getInstance().print(
+    LogPrinter::getInstance().print(level,
         gen_log(file, line, level, info));
 }
 
@@ -487,13 +487,40 @@ LogPrinter &LogPrinter::getInstance() {
     return log_printer;
 }
 
-void LogPrinter::set_printer(const std::function<void(const std::string &)> &printer) {
-    m_printer = printer;
+void LogPrinter::set_debug_printer(const std::function<void(const std::string &)> &printer) {
+    m_debug_printer = printer;
 }
 
-void LogPrinter::print(const std::string &log) const {
-    if (m_printer) {
-        m_printer(log);
+void LogPrinter::set_info_printer(const std::function<void(const std::string &)> &printer) {
+    m_info_printer = printer;
+}
+
+void LogPrinter::set_warn_printer(const std::function<void(const std::string &)> &printer) {
+    m_warn_printer = printer;
+}
+
+void LogPrinter::set_error_printer(const std::function<void(const std::string &)> &printer) {
+    m_error_printer = printer;
+}
+
+void LogPrinter::print(const char level, const std::string &log) const {
+    if (level == DebugLevel && m_debug_printer) {
+        m_debug_printer(log);
+        return;
+    }
+
+    if (level == InfoLevel && m_info_printer) {
+        m_info_printer(log);
+        return;
+    }
+
+    if (level == WarnLevel && m_warn_printer) {
+        m_warn_printer(log);
+        return;
+    }
+
+    if (level == ErrorLevel && m_error_printer) {
+        m_error_printer(log);
         return;
     }
 
