@@ -9,7 +9,7 @@ A C++ logger, features:
 5. Indent/Unindent when enter/exit scope/function;
 6. Integrate spdlog as log printer (can switch off);
 7. Integrate magic_enum to print enum name (can switch off);
-8. Can set your own log printer (integrate to project log tool);
+8. Can set your own log printer (integrate to project's log tool);
 
 Note:
 
