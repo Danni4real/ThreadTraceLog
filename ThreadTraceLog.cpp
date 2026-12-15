@@ -19,10 +19,7 @@
 #include <functional>
 
 
-#define ADD_TIME_LABEL // add current time info to log print
-// #define USE_SPDLOG_AS_PRINTER // default use spd log as printer
 #ifdef USE_SPDLOG_AS_PRINTER
-
 #include <spdlog/spdlog.h>
 #include <spdlog/sinks/rotating_file_sink.h>
 
@@ -326,6 +323,10 @@ void ThreadTraceLog::disable_debug_print() {
     m_debug_print_enabled = false;
 }
 
+void ThreadTraceLog::disable_datetime_print() {
+    m_datetime_print_enabled = false;
+}
+
 std::string ThreadTraceLog::gen_log(const std::string &file,
                                     const unsigned int line,
                                     const char level,
@@ -377,11 +378,11 @@ std::string ThreadTraceLog::gen_head(const char level) {
     std::string head;
     head.reserve(128);
 
-#ifdef ADD_TIME_LABEL
-    head.append("[");
-    head.append(current_time());
-    head.append("]");
-#endif
+    if (m_datetime_print_enabled) {
+        head.append("[");
+        head.append(current_time());
+        head.append("]");
+    }
 
     head.append("[");
     switch (level) {
