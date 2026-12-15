@@ -46,19 +46,19 @@ void func_1(const std::string& s) {
 }
 
 int main() {
-    LogPrinter::getInstance().set_debug_printer([](const std::string &log) {
+    log_set_debug_printer([](const std::string &log) {
         std::cout << "customized debug printer: " << log << std::endl;
     });
 
-    LogPrinter::getInstance().set_info_printer([](const std::string &log) {
+    log_set_info_printer([](const std::string &log) {
         std::cout << "customized info printer: " << log << std::endl;
     });
 
-    LogPrinter::getInstance().set_warn_printer([](const std::string &log) {
+    log_set_warn_printer([](const std::string &log) {
         std::cout << "customized warn printer: " << log << std::endl;
     });
 
-    LogPrinter::getInstance().set_error_printer([](const std::string &log) {
+    log_set_error_printer([](const std::string &log) {
         std::cout << "customized error printer: " << log << std::endl;
     });
     
