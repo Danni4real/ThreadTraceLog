@@ -59,6 +59,12 @@
 #define log_disable_warn_print() ThreadTraceLog::disable_warn_print();
 #define log_disable_debug_print() ThreadTraceLog::disable_debug_print();
 
+// require std::function<void(const std::string &)> argument
+#define log_set_debug_printer(...) LogPrinter::getInstance().set_debug_printer(__VA_ARGS__);
+#define log_set_info_printer(...) LogPrinter::getInstance().set_info_printer(__VA_ARGS__);
+#define log_set_warn_printer(...) LogPrinter::getInstance().set_warn_printer(__VA_ARGS__);
+#define log_set_error_printer(...) LogPrinter::getInstance().set_error_printer(__VA_ARGS__);
+
 #define CHOOSE_TRACE_X(_0, _1, _2, _3, _4, _5, _6, _7, _8, _9, _10, TRACE_X, ...) TRACE_X
 
 #define TRACE(...) \
