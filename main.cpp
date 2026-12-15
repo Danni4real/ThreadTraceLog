@@ -27,6 +27,7 @@ void func_3 TRACE(int,i, bool,b, float,f, char,c, const std::string&,s) // Notic
     log_disable_info_print();
     log_disable_warn_print();
     log_disable_debug_print();
+    log_disable_datetime_print();
 
     log_debug("disabled ", "debug");
     log_info("disabled ", "info");
