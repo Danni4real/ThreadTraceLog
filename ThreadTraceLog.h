@@ -137,13 +137,20 @@ class LogPrinter {
 public:
     static LogPrinter &getInstance();
 
-    void set_printer(const std::function<void(const std::string &)> &printer);
+    void set_debug_printer(const std::function<void(const std::string &)> &printer);
+    void set_info_printer(const std::function<void(const std::string &)> &printer);
+    void set_warn_printer(const std::function<void(const std::string &)> &printer);
+    void set_error_printer(const std::function<void(const std::string &)> &printer);
 
-    void print(const std::string &log) const;
+    void print(const char level, const std::string &log) const;
 
 private:
-    std::function<void(const std::string &)> m_printer;
+    std::function<void(const std::string &)> m_debug_printer;
+    std::function<void(const std::string &)> m_info_printer;
+    std::function<void(const std::string &)> m_warn_printer;
+    std::function<void(const std::string &)> m_error_printer;
 };
+
 
 template<typename... Args>
 class ArgValues {
