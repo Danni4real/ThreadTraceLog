@@ -13,6 +13,8 @@
 #include <utility>
 #include <functional>
 
+// #define USE_SPDLOG_AS_PRINTER
+//
 // integrate magic_enum to print enum's name(instead of value), use log_xx_fmt if need to print enum value
 // #define INTEGRATE_MAGIC_ENUM
 #ifdef INTEGRATE_MAGIC_ENUM
@@ -58,6 +60,7 @@
 #define log_disable_info_print() ThreadTraceLog::disable_info_print();
 #define log_disable_warn_print() ThreadTraceLog::disable_warn_print();
 #define log_disable_debug_print() ThreadTraceLog::disable_debug_print();
+#define log_disable_datetime_print() ThreadTraceLog::disable_datetime_print();
 
 // require std::function<void(const std::string &)> argument
 #define log_set_debug_printer(...) LogPrinter::getInstance().set_debug_printer(__VA_ARGS__);
@@ -213,6 +216,7 @@ public:
     static void disable_info_print();
     static void disable_warn_print();
     static void disable_debug_print();
+    static void disable_datetime_print();
 
     template <typename T>
     static void log_variable(const std::string& file,
@@ -241,6 +245,7 @@ private:
     static inline bool m_info_print_enabled{true};
     static inline bool m_warn_print_enabled{true};
     static inline bool m_debug_print_enabled{true};
+    static inline bool m_datetime_print_enabled{true};
 
     static inline std::string m_process_name;
 };
